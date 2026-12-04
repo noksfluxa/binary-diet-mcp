@@ -43,7 +43,7 @@ From a checkout, use `node bin/binary-diet.mjs` in place of `binary-diet`. If Wi
 
 ## Connect an AI agent to the binary size MCP server
 
-After the global npm install, add the server to Codex or Claude Code.
+After the global npm install, add the server to Codex or Claude Code. Install the corresponding Codex CLI or Claude Code CLI first.
 
 On macOS and Linux:
 

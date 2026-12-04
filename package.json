@@ -1,6 +1,6 @@
 {
   "name": "binary-diet-mcp",
-  "version": "0.4.0",
+  "version": "0.4.1",
   "description": "Local CLI and MCP server for inspecting build size, tracing native dependencies, and enforcing release budgets.",
   "type": "module",
   "license": "Apache-2.0",

@@ -4,6 +4,8 @@ Install Node.js 22 or newer and run `npm install --global binary-diet-mcp`. The 
 
 ## Codex and Claude Code
 
+Install the corresponding Codex CLI or Claude Code CLI first.
+
 On macOS and Linux:
 
 ```sh
