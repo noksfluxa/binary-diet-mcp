@@ -12,6 +12,8 @@
 
 Binary Diet gives coding agents and developers a clear view of release size and memory. Find the files and dependencies taking up space, trace native libraries, set a budget, and compare builds after a change.
 
+Use this MCP server for binary size analysis to shrink executable size, investigate how to cut idle RAM usage, and remove unused dependencies after checking their runtime use. It also acts as a bundle size analyzer for MCP clients working on web output.
+
 It runs locally as a CLI and MCP server for C++, Rust, .NET Native AOT, WebAssembly, and web bundles. Works on Windows, macOS, and Linux with Node.js 22 or newer and no runtime npm dependencies.
 
 - **Find the weight** in build folders, executable sections, archives, and web bundles.
@@ -60,6 +62,8 @@ See [MCP client setup](docs/clients.md) for Claude Code, Claude Desktop, VS Code
 | `strip_debug_copy` | Strip debug data into a new file and measure the delta |
 
 ## Reduce binary size and compare builds
+
+Start with a baseline, make a build change, and compare the result. For a smaller Wasm bundle, inspect custom sections and measure the output after rebuilding. The [build recipes](docs/build-recipes.md) cover native AOT trimming and other compiler settings.
 
 ```sh
 binary-diet weigh dist --limit 12
@@ -145,6 +149,8 @@ The memory comparison uses sampled peak RSS. On Windows the command samples the 
 | Other files | Total logical bytes |
 
 Sections, file sizes, and declared library names provide the starting point. Attribute compiled code to symbols with a linker map and measure runtime-loaded libraries with a profiler. Removing unused code or libraries requires rebuilding and retesting. See [Build recipes](docs/build-recipes.md) for ways to turn findings into smaller releases.
+
+For deeper attribution, [Bloaty](https://github.com/google/bloaty) and [Twiggy](https://github.com/rustwasm/twiggy) provide additional ways to inspect native binaries and WebAssembly. Binary Diet does not invoke these tools or bundle a Bloaty MCP or Twiggy MCP server.
 
 ### Debug stripping
 
