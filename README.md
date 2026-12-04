@@ -22,7 +22,14 @@ It runs locally as a CLI and MCP server for builds from C, C++, C#, Rust, Go, Ja
 
 ## Install
 
-Use Node.js 22 or newer on Windows, macOS, or Linux. Clone the repository and install from the checkout.
+Use Node.js 22 or newer on Windows, macOS, or Linux. Try the CLI without a global installation:
+
+```sh
+npx --yes --package=binary-diet-mcp@0.4.0 binary-diet --help
+npx --yes --package=binary-diet-mcp@0.4.0 binary-diet profile ./publish --duplicates
+```
+
+Alternatively, install from a checkout:
 
 ```sh
 git clone https://github.com/noksfluxa/binary-diet-mcp.git
