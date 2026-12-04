@@ -14,7 +14,7 @@ Binary Diet gives coding agents and developers a clear view of release size and 
 
 Use this MCP server for binary size analysis to shrink executable size, investigate how to cut idle RAM usage, and remove unused dependencies after checking their runtime use. It also acts as a bundle size analyzer for MCP clients working on web output.
 
-It runs locally as a CLI and MCP server for C++, Rust, .NET Native AOT, WebAssembly, and web bundles. Works on Windows, macOS, and Linux with Node.js 22 or newer and no runtime npm dependencies.
+It runs locally as a CLI and MCP server for builds from C, C++, C#, Rust, Go, JavaScript, TypeScript, and more, including .NET Native AOT, WebAssembly, and web bundles. Works on Windows, macOS, and Linux with Node.js 22 or newer and no runtime npm dependencies. The available breakdown depends on the build format and reports supplied.
 
 - **Find the weight** in build folders, executable sections, archives, and web bundles.
 - **Trace the cause** with native import graphs, linker maps, esbuild metafiles, and .NET publish plans.
@@ -115,7 +115,7 @@ The command exits `3` for an exceeded cap or incomplete measurement. Duplicate a
 
 ```sh
 binary-diet publish-plan publish --rid win-x64 --deps publish/App.deps.json --json
-binary-diet graph publish Native/ffmpeg/win-x64/ffmpeg.exe --json
+binary-diet graph publish bin/app.exe --json
 binary-diet link-map release.map --limit 20
 ```
 
@@ -149,8 +149,6 @@ The memory comparison uses sampled peak RSS. On Windows the command samples the 
 | Other files | Total logical bytes |
 
 Sections, file sizes, and declared library names provide the starting point. Attribute compiled code to symbols with a linker map and measure runtime-loaded libraries with a profiler. Removing unused code or libraries requires rebuilding and retesting. See [Build recipes](docs/build-recipes.md) for ways to turn findings into smaller releases.
-
-For deeper attribution, [Bloaty](https://github.com/google/bloaty) and [Twiggy](https://github.com/rustwasm/twiggy) provide additional ways to inspect native binaries and WebAssembly. Binary Diet does not invoke these tools or bundle a Bloaty MCP or Twiggy MCP server.
 
 ### Debug stripping
 
