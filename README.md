@@ -5,7 +5,7 @@
 <p align="center"><strong>Your build works. Now find out what it costs.</strong></p>
 
 <p align="center">
-  <a href="#install">Quick start</a> · <a href="#connect-an-agent">Connect an agent</a> · <a href="#weigh-change-prove">Measure a build</a> · <a href="docs/build-recipes.md">Build recipes</a>
+  <a href="#install">Quick start</a> · <a href="#connect-an-ai-agent-to-the-binary-size-mcp-server">Connect an agent</a> · <a href="#reduce-binary-size-and-compare-builds">Measure a build</a> · <a href="docs/build-recipes.md">Build recipes</a>
 </p>
 
 <p align="center"><img src="https://img.shields.io/badge/Node.js-22%2B-339933?logo=node.js&amp;logoColor=white" alt="Node.js 22 or newer"> <img src="https://img.shields.io/badge/platform-Windows%20%7C%20macOS%20%7C%20Linux-277da1" alt="Windows, macOS and Linux"> <img src="https://img.shields.io/badge/license-Apache--2.0-blue" alt="Apache 2.0 license"></p>
@@ -32,7 +32,7 @@ binary-diet profile ./publish --duplicates
 
 Replace `./publish` with your build output. From a checkout, use `node bin/binary-diet.mjs` in place of `binary-diet`. If Windows PowerShell blocks the script shims, run `npm.cmd` and `binary-diet.cmd`.
 
-## Connect an agent
+## Connect an AI agent to the binary size MCP server
 
 In Codex, replace the example path with the full path to your checkout or the installed package entry point.
 
@@ -59,7 +59,7 @@ See [MCP client setup](docs/clients.md) for Claude Code, Claude Desktop, VS Code
 | `memory_mappings` | Attribute resident and proportional memory to mappings on Linux |
 | `strip_debug_copy` | Strip debug data into a new file and measure the delta |
 
-## Weigh, change, prove
+## Reduce binary size and compare builds
 
 ```sh
 binary-diet weigh dist --limit 12
@@ -78,7 +78,7 @@ binary-diet compare before.json after.json
 
 `--max-bytes` exits with code `3` if the total exceeds the budget. Totals stay exact when the contributor list is truncated. Diffs mark partial results and avoid reporting a row missing from a truncated snapshot as an addition or removal.
 
-### Understand a release folder
+### Analyze executable, WebAssembly, and web bundle size
 
 ```sh
 binary-diet profile publish --depth 2 --duplicates
@@ -107,7 +107,7 @@ Save a policy outside the measured folder and run `binary-diet budget publish bu
 
 The command exits `3` for an exceeded cap or incomplete measurement. Duplicate and Brotli budgets apply to build folders. Category names are `legal`, `symbols`, `binaries`, `code`, `images`, `media`, `fonts`, `archives`, `data`, and `other`. If a category is absent, its byte count is zero.
 
-### Attribute a native or .NET release
+### Optimize native AOT size and trace dependencies
 
 ```sh
 binary-diet publish-plan publish --rid win-x64 --deps publish/App.deps.json --json
@@ -119,7 +119,7 @@ binary-diet link-map release.map --limit 20
 - `graph` follows declared native imports and counts each packaged image once. It checks architecture, reads delay-loaded PE imports, and groups unresolved names across importers. Supply extra package directories with `--search` and select `--architecture` for a universal Mach-O entry. Runtime plugin discovery, CLR interop, and OS loader search behavior need separate evidence. [Windows DLL search order](https://learn.microsoft.com/en-us/windows/win32/dlls/dynamic-link-library-search-order)
 - `link-map` ranks object files and individual symbols from LLD ELF and Apple-style maps. Cross-owner overlaps stay unassigned, and Apple's dead-stripped section is excluded. Use `weigh` for disk bytes. [LLD ELF map format](https://github.com/llvm/llvm-project/blob/main/lld/ELF/MapFile.cpp) · [Xcode build settings](https://developer.apple.com/documentation/xcode/build-settings-reference)
 
-### Memory
+### Measure idle RAM and process memory
 
 Run the before and after builds on the same host with the same workload and comparable warm-up. Replace the sample PIDs below with the actual process IDs.
 
