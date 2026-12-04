@@ -1,4 +1,4 @@
-<p align="center"><img src="assets/banner.jpg" alt="A binary package on a precision scale" width="100%"></p>
+<p align="center"><img src="assets/mascot.png" alt="A pizza slice with sunglasses measuring a binary package" width="240"></p>
 
 <h1 align="center">Binary Diet MCP</h1>
 
