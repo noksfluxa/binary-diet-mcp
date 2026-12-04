@@ -12,10 +12,12 @@ It runs locally as a CLI and MCP server for C++, Rust, .NET Native AOT, WebAssem
 
 ## Install
 
-Use Node.js 22 or newer on Windows, macOS, or Linux. Download the `.tgz` from GitHub Releases, or run `npm pack` in a checkout. The package has no runtime npm dependencies.
+Use Node.js 22 or newer on Windows, macOS, or Linux. Clone the repository and install from the checkout.
 
 ```sh
-npm install --global ./binary-diet-mcp-0.4.0.tgz
+git clone https://github.com/noksfluxa/binary-diet-mcp.git
+cd binary-diet-mcp
+npm install --global .
 binary-diet --help
 binary-diet profile ./publish --duplicates
 ```
@@ -147,3 +149,4 @@ Run `npm test` for parser fixtures, CLI and MCP checks, and comparisons with .NE
 For a parser issue, include the input format, toolchain version, expected measurement, and a small shareable artifact or linker map.
 
 Copyright © 2026 NoksFluxa™. Licensed under [Apache-2.0](LICENSE). See [NOTICE](NOTICE).
+
