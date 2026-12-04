@@ -43,13 +43,29 @@ From a checkout, use `node bin/binary-diet.mjs` in place of `binary-diet`. If Wi
 
 ## Connect an AI agent to the binary size MCP server
 
-In Codex, replace the example path with the full path to your checkout or the installed package entry point.
+Find the globally installed entry point by running `npm root --global` and appending `/binary-diet-mcp/bin/binary-diet.mjs` to the printed directory. On Windows, use `npm.cmd root --global` and forward slashes in JSON paths.
+
+For Codex or Claude Code, replace the example path with the full path to your installed entry point:
 
 ```sh
 codex mcp add binary-diet -- node "/absolute/path/to/binary-diet-mcp/bin/binary-diet.mjs" serve
+claude mcp add --transport stdio --scope user binary-diet -- node "/absolute/path/to/binary-diet-mcp/bin/binary-diet.mjs" serve
 ```
 
-See [MCP client setup](docs/clients.md) for Claude Code, Claude Desktop, VS Code, Gemini CLI, and Cursor/Grok Build. The host starts a local process and needs access to the build paths you pass to it.
+For clients that support an `mcpServers` JSON configuration, merge this entry into the existing configuration and replace the example path:
+
+```json
+{
+  "mcpServers": {
+    "binary-diet": {
+      "command": "node",
+      "args": ["/absolute/path/to/binary-diet-mcp/bin/binary-diet.mjs", "serve"]
+    }
+  }
+}
+```
+
+This format works with Claude Desktop, Gemini CLI, and Cursor. Grok Build also uses this format with `"type": "stdio"` in the server entry. VS Code uses its MCP setup command and a different configuration format. See [MCP client setup](docs/clients.md) for client-specific locations and instructions. Start a new agent session after registering the server.
 
 > Profile my `publish` folder. Show me the largest dependencies and any duplicate or out-of-target runtime files. Save a baseline, then suggest one change I can verify by rebuilding and running the release smoke tests.
 
