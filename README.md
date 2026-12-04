@@ -22,13 +22,14 @@ It runs locally as a CLI and MCP server for builds from C, C++, C#, Rust, Go, Ja
 
 ## Install
 
-Use Node.js 22 or newer on Windows, macOS, or Linux. Run Binary Diet with one command:
+Use Node.js 22 or newer on Windows, macOS, or Linux. Install the CLI globally:
 
 ```sh
-npx --yes binary-diet-mcp@latest --help
+npm install --global binary-diet-mcp
+binary-diet --help
 ```
 
-To profile a build, run `npx --yes binary-diet-mcp@latest profile ./publish --duplicates`.
+Profile a build with `binary-diet profile ./publish --duplicates`. Replace `./publish` with your build output.
 
 Alternatively, install from a checkout:
 
@@ -36,11 +37,9 @@ Alternatively, install from a checkout:
 git clone https://github.com/noksfluxa/binary-diet-mcp.git
 cd binary-diet-mcp
 npm install --global .
-binary-diet --help
-binary-diet profile ./publish --duplicates
 ```
 
-Replace `./publish` with your build output. From a checkout, use `node bin/binary-diet.mjs` in place of `binary-diet`. If Windows PowerShell blocks the script shims, run `npm.cmd` and `binary-diet.cmd`.
+From a checkout, use `node bin/binary-diet.mjs` in place of `binary-diet`. If Windows PowerShell blocks the script shims, use `npm.cmd` and `binary-diet.cmd`.
 
 ## Connect an AI agent to the binary size MCP server
 
