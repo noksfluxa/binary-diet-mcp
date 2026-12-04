@@ -1,6 +1,14 @@
-# Binary Diet MCP
+<p align="center"><img src="assets/banner.jpg" alt="A binary package on a precision scale" width="100%"></p>
 
-**Your build works. Now find out what it costs.**
+<h1 align="center">Binary Diet MCP</h1>
+
+<p align="center"><strong>Your build works. Now find out what it costs.</strong></p>
+
+<p align="center">
+  <a href="#install">Quick start</a> · <a href="#connect-an-agent">Connect an agent</a> · <a href="#weigh-change-prove">Measure a build</a> · <a href="docs/build-recipes.md">Build recipes</a>
+</p>
+
+<p align="center"><img src="https://img.shields.io/badge/Node.js-22%2B-339933?logo=node.js&amp;logoColor=white" alt="Node.js 22 or newer"> <img src="https://img.shields.io/badge/platform-Windows%20%7C%20macOS%20%7C%20Linux-277da1" alt="Windows, macOS and Linux"> <img src="https://img.shields.io/badge/license-Apache--2.0-blue" alt="Apache 2.0 license"></p>
 
 Binary Diet gives coding agents and developers a clear view of release size and memory. Find the files and dependencies taking up space, trace native libraries, set a budget, and compare builds after a change.
 
