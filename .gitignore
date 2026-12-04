@@ -1,0 +1,4 @@
+node_modules/
+*.tgz
+*.tgz.sha256
+coverage/

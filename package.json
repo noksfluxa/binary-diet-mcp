@@ -1,0 +1,16 @@
+{
+  "name": "binary-diet-mcp",
+  "version": "0.4.0",
+  "description": "Local CLI and MCP server for inspecting build size, tracing native dependencies, and enforcing release budgets.",
+  "type": "module",
+  "license": "Apache-2.0",
+  "author": "NoksFluxa™",
+  "repository": { "type": "git", "url": "https://github.com/noksfluxa/binary-diet-mcp.git" },
+  "bugs": { "url": "https://github.com/noksfluxa/binary-diet-mcp/issues" },
+  "homepage": "https://github.com/noksfluxa/binary-diet-mcp#readme",
+  "engines": { "node": ">=22" },
+  "bin": { "binary-diet": "bin/binary-diet.mjs" },
+  "files": ["bin", "lib", "docs", "NOTICE"],
+  "scripts": { "test": "node --test", "test:package": "node .github/scripts/verify-package.mjs", "demo": "node bin/binary-diet.mjs demo" },
+  "keywords": ["mcp", "binary-size", "wasm", "native-aot", "elf", "optimization", "bundle-size"]
+}
