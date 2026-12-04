@@ -25,10 +25,10 @@ It runs locally as a CLI and MCP server for builds from C, C++, C#, Rust, Go, Ja
 Use Node.js 22 or newer on Windows, macOS, or Linux. Run Binary Diet with one command:
 
 ```sh
-npx --yes binary-diet-mcp@0.4.0 --help
+npx --yes binary-diet-mcp@latest --help
 ```
 
-To profile a build, run `npx --yes binary-diet-mcp@0.4.0 profile ./publish --duplicates`.
+To profile a build, run `npx --yes binary-diet-mcp@latest profile ./publish --duplicates`.
 
 Alternatively, install from a checkout:
 
