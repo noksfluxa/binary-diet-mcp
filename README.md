@@ -43,29 +43,38 @@ From a checkout, use `node bin/binary-diet.mjs` in place of `binary-diet`. If Wi
 
 ## Connect an AI agent to the binary size MCP server
 
-Find the globally installed entry point by running `npm root --global` and appending `/binary-diet-mcp/bin/binary-diet.mjs` to the printed directory. On Windows, use `npm.cmd root --global` and forward slashes in JSON paths.
+After the global npm install, add the server to Codex or Claude Code.
 
-For Codex or Claude Code, replace the example path with the full path to your installed entry point:
+On macOS and Linux:
 
 ```sh
-codex mcp add binary-diet -- node "/absolute/path/to/binary-diet-mcp/bin/binary-diet.mjs" serve
-claude mcp add --transport stdio --scope user binary-diet -- node "/absolute/path/to/binary-diet-mcp/bin/binary-diet.mjs" serve
+codex mcp add binary-diet -- binary-diet serve
+claude mcp add --transport stdio --scope user binary-diet -- binary-diet serve
 ```
 
-For clients that support an `mcpServers` JSON configuration, merge this entry into the existing configuration and replace the example path:
+On Windows:
+
+```powershell
+codex mcp add binary-diet -- cmd /c binary-diet.cmd serve
+claude mcp add --transport stdio --scope user binary-diet -- cmd /c binary-diet.cmd serve
+```
+
+For clients that use an `mcpServers` JSON configuration, merge this entry into the existing configuration. On macOS and Linux:
 
 ```json
 {
   "mcpServers": {
     "binary-diet": {
-      "command": "node",
-      "args": ["/absolute/path/to/binary-diet-mcp/bin/binary-diet.mjs", "serve"]
+      "command": "binary-diet",
+      "args": ["serve"]
     }
   }
 }
 ```
 
-This format works with Claude Desktop, Gemini CLI, and Cursor. Grok Build also uses this format with `"type": "stdio"` in the server entry. VS Code uses its MCP setup command and a different configuration format. See [MCP client setup](docs/clients.md) for client-specific locations and instructions. Start a new agent session after registering the server.
+On Windows, use `"command": "cmd"` and `"args": ["/c", "binary-diet.cmd", "serve"]`. Grok Build also requires `"type": "stdio"` in the server entry. VS Code uses a different configuration format.
+
+The agent must have the global npm executable directory in its PATH. See [MCP client setup](docs/clients.md) for client-specific instructions and an absolute-path alternative. Start a new agent session after registering the server.
 
 > Profile my `publish` folder. Show me the largest dependencies and any duplicate or out-of-target runtime files. Save a baseline, then suggest one change I can verify by rebuilding and running the release smoke tests.
 
